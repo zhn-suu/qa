@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Liman — Ноутбуки в Астане</title>
+<meta name="description" content="Liman — официальный магазин ноутбуков в Астане. Доставка по всему Казахстану. Рассрочка Kaspi 0-0-12.">
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="header">
+  <div class="container header-inner">
+    <a href="index.html" class="logo-wrap">
+      <div class="logo-img-slot"><img src="логотип лиман.jpg" alt="Liman logo" onerror="this.style.display='none'"></div>
+      <span class="logo">LIMAN</span>
+    </a>
+    <nav class="nav">
+      <a href="index.html" class="nav-link active">Главная</a>
+      <a href="catalog.html" class="nav-link">Каталог</a>
+      <a href="about.html" class="nav-link">О компании</a>
+      <a href="contacts.html" class="nav-link">Контакты</a>
+      <a href="support.html" class="nav-link">Поддержка</a>
+      <a href="https://kaspi.kz/shop/search/?q=%3AallMerchants%3A15028081" target="_blank" class="kaspi-nav-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg>
+        Kaspi Магазин
+      </a>
+    </nav>
+    <div class="header-right">
+      <a href="cart.html" class="cart-btn">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </a>
+      <button class="burger-btn" onclick="toggleMobileMenu()" aria-label="Меню">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-banner">
+      <div class="hero-content">
+        <span class="hero-tag">Астана · Казахстан</span>
+        <h1 class="hero-title">Ваш идеальный<br>ноутбук уже здесь</h1>
+        <p class="hero-sub">Официальный магазин Liman. Доставка по всему Казахстану. Рассрочка Kaspi 0–0–12.</p>
+        <div class="hero-actions">
+          <a href="catalog.html" class="btn btn-primary">Смотреть каталог</a>
+          <a href="contacts.html" class="btn btn-outline">Контакты</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="laptop-icon"><img src="https://i.pinimg.com/originals/e3/f0/4e/e3f04e690984909fa4489fc9d24b1c29.png" alt="Laptop"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="hero-stats">
+  <div class="container">
+    <div class="hero-stats-inner">
+      <div class="stat-item">
+        <div class="stat-num">4+</div>
+        <div class="stat-label">Модели в наличии</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">0–0–12</div>
+        <div class="stat-label">Рассрочка Kaspi</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">1–5</div>
+        <div class="stat-label">Дней доставка по Казахстану</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">7/7</div>
+        <div class="stat-label">Работаем без выходных</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ПОПУЛЯРНЫЕ ТОВАРЫ (было в JS, но не было HTML) -->
+<section class="popular" style="padding: 0 0 56px;">
+  <div class="container">
+    <div style="display:flex; align-items:baseline; justify-content:space-between; margin-bottom:28px;">
+      <div>
+        <p class="section-sub">Наши товары</p>
+        <h2 class="section-title">Популярные модели</h2>
+      </div>
+      <a href="catalog.html" class="btn btn-outline btn-sm">Весь каталог →</a>
+    </div>
+    <div class="products-grid" id="popularGrid"></div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="container">
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><path d="M5 12H3l9-9 9 9h-2"/><path d="M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/></svg>
+        </div>
+        <h3>Доставка по Казахстану</h3>
+        <p>Отправляем в любой город страны. Казпочта, DHL, СДЭК — выберите удобный способ.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        </div>
+        <h3>Рассрочка 0–0–12</h3>
+        <p>Оформите через Kaspi на 3, 6 или 12 месяцев без переплат и без первоначального взноса.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3>Официальная гарантия</h3>
+        <p>Все устройства с гарантией производителя. Сервисное обслуживание в Астане.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        </div>
+        <h3>Поддержка 7 дней</h3>
+        <p>Помогаем с выбором, оформлением заказа и техническими вопросами каждый день.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div>
+      <div class="logo">LIMAN</div>
+      <p>Ноутбуки в Астане с доставкой по Казахстану</p>
+    </div>
+    <div>
+      <h4>Навигация</h4>
+      <a href="index.html">Главная</a>
+      <a href="catalog.html">Каталог</a>
+      <a href="contacts.html">Контакты</a>
+    </div>
+    <div>
+      <h4>Контакты</h4>
+      <p>Астана, Балкантау, 92</p>
+      <p>+7 (777) 000-00-00</p>
+      <p>✉️ info@liman.kz</p>
+    </div>
+    <div>
+      <h4>Мы в Kaspi</h4>
+      <a href="https://kaspi.kz/shop/search/?q=%3AallMerchants%3A15028081" target="_blank" class="btn btn-outline btn-sm">Kaspi Магазин</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Liman. Все права защищены.</p>
+  </div>
+</footer>
+
+<div id="chatWidget">
+  <div id="chatBox" class="chat-box hidden">
+    <div class="chat-header">
+      <span>💬 Поддержка Liman</span>
+      <button onclick="toggleChat()">✕</button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="chat-msg bot">Привет! Чем могу помочь? Выберите вопрос:</div>
+    </div>
+    <div class="chat-options" id="chatOptions"></div>
+  </div>
+  <button class="chat-toggle" onclick="toggleChat()">
+    <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+  </button>
+</div>
+
+<script src="data.js"></script>
+<script src="main.js"></script>
+<script>
+  const grid = document.getElementById('popularGrid');
+  if (grid) {
+    products.slice(0, 4).forEach(p => {
+      grid.innerHTML += productCard(p);
+    });
+  }
+</script>
+</body>
+</html>

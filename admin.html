@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Админ панель — Liman</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:        #F2EDE6;
+  --bg2:       #EDE7DF;
+  --card:      #FAF8F5;
+  --text:      #2A2420;
+  --muted:     #8A8178;
+  --dim:       #B5AFA8;
+  --accent:    #7BAF9E;
+  --accent-l:  rgba(123,175,158,0.12);
+  --accent-b:  rgba(123,175,158,0.3);
+  --border:    #DDD6CE;
+  --border-l:  #E8E2DA;
+  --danger:    #D04040;
+  --danger-l:  rgba(208,64,64,0.08);
+  --success:   #3D9E6E;
+  --success-l: rgba(61,158,110,0.1);
+  --shadow:    0 4px 24px rgba(42,36,32,0.1);
+  --r:         12px;
+  --r-lg:      18px;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ── Экран логина ── */
+#loginScreen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.login-card {
+  background: var(--card);
+  border: 1.5px solid var(--border-l);
+  border-radius: var(--r-lg);
+  padding: 40px 36px;
+  width: 100%;
+  max-width: 380px;
+  box-shadow: var(--shadow);
+}
+.login-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.login-sub {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-bottom: 28px;
+}
+.login-label {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.login-input {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--r);
+  background: var(--bg);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: all .18s;
+  margin-bottom: 16px;
+}
+.login-input:focus {
+  border-color: var(--accent);
+  background: white;
+  box-shadow: 0 0 0 3px var(--accent-l);
+}
+.login-btn {
+  width: 100%;
+  padding: 12px;
+  background: var(--text);
+  color: white;
+  border: none;
+  border-radius: var(--r);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .18s;
+}
+.login-btn:hover { background: #3D3530; }
+.login-error {
+  margin-top: 12px;
+  padding: 10px 14px;
+  background: var(--danger-l);
+  border: 1.5px solid rgba(208,64,64,0.2);
+  border-radius: var(--r);
+  color: var(--danger);
+  font-size: 13px;
+  display: none;
+}
+
+/* ── Основной интерфейс ── */
+#adminScreen { display: none; }
+
+.admin-header {
+  background: var(--text);
+  padding: 0 32px;
+  height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.admin-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  color: white;
+  font-weight: 700;
+}
+.admin-logo span {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  color: rgba(255,255,255,0.45);
+  margin-left: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.admin-header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.back-link {
+  color: rgba(255,255,255,0.55);
+  font-size: 13px;
+  text-decoration: none;
+  transition: color .15s;
+}
+.back-link:hover { color: white; }
+.logout-btn {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: rgba(255,255,255,0.7);
+  padding: 7px 16px;
+  border-radius: 50px;
+  font-size: 12.5px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all .15s;
+}
+.logout-btn:hover { background: rgba(255,255,255,0.18); color: white; }
+
+.admin-body {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 24px 80px;
+}
+
+/* ── Статистика ── */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 28px;
+}
+.stat-card {
+  background: var(--card);
+  border: 1.5px solid var(--border-l);
+  border-radius: var(--r);
+  padding: 18px 20px;
+}
+.stat-card-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.stat-card-label {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ── Секции ── */
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+/* ── Таблица товаров ── */
+.products-table-wrap {
+  background: var(--card);
+  border: 1.5px solid var(--border-l);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  margin-bottom: 32px;
+}
+.products-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.products-table th {
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  background: var(--bg2);
+  border-bottom: 1.5px solid var(--border-l);
+}
+.products-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-l);
+  vertical-align: middle;
+}
+.products-table tr:last-child td { border-bottom: none; }
+.products-table tr:hover td { background: var(--bg); }
+
+.prod-img-cell img {
+  width: 56px;
+  height: 42px;
+  object-fit: contain;
+  background: var(--bg2);
+  border-radius: 8px;
+  padding: 4px;
+}
+.prod-name { font-weight: 500; font-size: 13.5px; color: var(--text); }
+.prod-badge-cell .badge {
+  display: inline-block;
+  padding: 3px 10px;
+  background: var(--accent-l);
+  border: 1px solid var(--accent-b);
+  border-radius: 50px;
+  font-size: 11px;
+  color: var(--accent);
+  font-weight: 500;
+}
+.prod-price { font-weight: 600; font-size: 13.5px; }
+
+/* Поле остатка */
+.stock-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.stock-input {
+  width: 60px;
+  padding: 6px 8px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+  text-align: center;
+  outline: none;
+  transition: all .15s;
+}
+.stock-input:focus { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-l); }
+.stock-badge {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 50px;
+}
+.stock-badge.in  { background: var(--success-l); color: var(--success); }
+.stock-badge.out { background: var(--danger-l);  color: var(--danger);  }
+
+.action-btns { display: flex; gap: 6px; }
+.btn-edit {
+  padding: 7px 14px;
+  background: var(--accent-l);
+  border: 1.5px solid var(--accent-b);
+  border-radius: 8px;
+  color: var(--accent);
+  font-size: 12.5px;
+  font-family: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all .15s;
+}
+.btn-edit:hover { background: var(--accent); color: white; border-color: var(--accent); }
+.btn-del {
+  padding: 7px 14px;
+  background: var(--danger-l);
+  border: 1.5px solid rgba(208,64,64,0.2);
+  border-radius: 8px;
+  color: var(--danger);
+  font-size: 12.5px;
+  font-family: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all .15s;
+}
+.btn-del:hover { background: var(--danger); color: white; border-color: var(--danger); }
+
+/* ── Форма добавления/редактирования ── */
+.form-card {
+  background: var(--card);
+  border: 1.5px solid var(--border-l);
+  border-radius: var(--r-lg);
+  padding: 28px 28px 24px;
+}
+.form-card-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-l);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.form-card-title .edit-badge {
+  background: var(--accent-l);
+  color: var(--accent);
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 50px;
+  border: 1px solid var(--accent-b);
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-group.full { grid-column: 1 / -1; }
+.form-group label {
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 10px 13px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--r);
+  background: var(--bg);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13.5px;
+  outline: none;
+  transition: all .18s;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--accent);
+  background: white;
+  box-shadow: 0 0 0 3px var(--accent-l);
+}
+.form-group textarea { resize: vertical; min-height: 80px; }
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-l);
+}
+.btn-save {
+  padding: 11px 28px;
+  background: var(--text);
+  color: white;
+  border: none;
+  border-radius: var(--r);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .18s;
+}
+.btn-save:hover { background: #3D3530; transform: translateY(-1px); }
+.btn-cancel {
+  padding: 11px 22px;
+  background: transparent;
+  color: var(--muted);
+  border: 1.5px solid var(--border);
+  border-radius: var(--r);
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all .18s;
+  display: none;
+}
+.btn-cancel:hover { border-color: var(--text); color: var(--text); }
+
+/* ── Toast уведомление ── */
+#toast {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--text);
+  color: white;
+  padding: 12px 22px;
+  border-radius: var(--r);
+  font-size: 13.5px;
+  font-weight: 500;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  transition: all .3s cubic-bezier(0.34,1.56,0.64,1);
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: 9999;
+}
+#toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+#toast.success { background: var(--success); }
+#toast.danger  { background: var(--danger);  }
+
+/* ── Пустой каталог ── */
+.empty-state {
+  text-align: center;
+  padding: 48px 20px;
+  color: var(--muted);
+}
+.empty-state-icon { font-size: 2.5rem; margin-bottom: 12px; }
+
+@media (max-width: 768px) {
+  .stats-row { grid-template-columns: 1fr 1fr; }
+  .form-grid { grid-template-columns: 1fr; }
+  .form-group.full { grid-column: 1; }
+  .products-table th:nth-child(2),
+  .products-table td:nth-child(2) { display: none; }
+  .admin-body { padding: 20px 14px 60px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════ ЭКРАН ЛОГИНА ══════════════ -->
+<div id="loginScreen">
+  <div class="login-card">
+    <div class="login-logo">LIMAN</div>
+    <div class="login-sub">Панель управления магазином</div>
+    <label class="login-label">Пароль</label>
+    <input type="password" class="login-input" id="passInput" placeholder="Введите пароль" onkeydown="if(event.key==='Enter')doLogin()">
+    <button class="login-btn" onclick="doLogin()">Войти</button>
+    <div class="login-error" id="loginError">Неверный пароль. Попробуйте ещё раз.</div>
+  </div>
+</div>
+
+<!-- ══════════════ АДМИН ПАНЕЛЬ ══════════════ -->
+<div id="adminScreen">
+
+  <header class="admin-header">
+    <div class="admin-logo">LIMAN <span>Админ панель</span></div>
+    <div class="admin-header-right">
+      <a href="index.html" class="back-link">← На сайт</a>
+      <button class="logout-btn" onclick="doLogout()">Выйти</button>
+    </div>
+  </header>
+
+  <div class="admin-body">
+
+    <!-- Статистика -->
+    <div class="stats-row" id="statsRow"></div>
+
+    <!-- Список товаров -->
+    <div class="section-head">
+      <div class="section-title">Товары</div>
+    </div>
+    <div class="products-table-wrap">
+      <table class="products-table">
+        <thead>
+          <tr>
+            <th style="width:70px">Фото</th>
+            <th>Название</th>
+            <th>Бейдж</th>
+            <th>Цена ₸</th>
+            <th>Остаток</th>
+            <th style="width:160px">Действия</th>
+          </tr>
+        </thead>
+        <tbody id="productsTableBody"></tbody>
+      </table>
+    </div>
+
+    <!-- Форма добавления / редактирования -->
+    <div class="form-card" id="productForm">
+      <div class="form-card-title">
+        <span id="formTitle">Добавить новый товар</span>
+        <span class="edit-badge" id="editBadge" style="display:none">Редактирование</span>
+      </div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Название *</label>
+          <input type="text" id="fName" placeholder="Liman N95">
+        </div>
+        <div class="form-group">
+          <label>Бейдж</label>
+          <input type="text" id="fBadge" placeholder="Хит продаж">
+        </div>
+        <div class="form-group">
+          <label>Цена (₸) *</label>
+          <input type="number" id="fPrice" placeholder="199000">
+        </div>
+        <div class="form-group">
+          <label>Остаток (шт)</label>
+          <input type="number" id="fStock" placeholder="10" min="0">
+        </div>
+        <div class="form-group full">
+          <label>Ссылка на фото</label>
+          <input type="text" id="fImage" placeholder="https://... или имя файла: Laptop1.jpg">
+        </div>
+        <div class="form-group full">
+          <label>Описание</label>
+          <textarea id="fDesc" placeholder="Краткое описание ноутбука..."></textarea>
+        </div>
+
+        <!-- Характеристики -->
+        <div class="form-group">
+          <label>Процессор</label>
+          <input type="text" id="fCpu" placeholder="Intel Core i5-12450H">
+        </div>
+        <div class="form-group">
+          <label>Оперативная память</label>
+          <input type="text" id="fRam" placeholder="16 ГБ">
+        </div>
+        <div class="form-group">
+          <label>Накопитель</label>
+          <input type="text" id="fStorage" placeholder="512 ГБ SSD">
+        </div>
+        <div class="form-group">
+          <label>Дисплей</label>
+          <input type="text" id="fDisplay" placeholder='15.6" 1920x1080'>
+        </div>
+        <div class="form-group">
+          <label>Видеокарта</label>
+          <input type="text" id="fGpu" placeholder="RTX 3060 / Intel UHD">
+        </div>
+        <div class="form-group">
+          <label>Аккумулятор</label>
+          <input type="text" id="fBattery" placeholder="До 8 часов">
+        </div>
+        <div class="form-group">
+          <label>Вес</label>
+          <input type="text" id="fWeight" placeholder="1.7 кг">
+        </div>
+        <div class="form-group">
+          <label>Операционная система</label>
+          <input type="text" id="fOs" placeholder="Windows 11 Pro">
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn-save" onclick="saveProduct()">💾 Сохранить товар</button>
+        <button class="btn-cancel" id="cancelBtn" onclick="cancelEdit()">Отмена</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<!-- data.js нужен для начальных данных -->
+<script src="data.js"></script>
+<script>
+// ══════════════════════════════════════════
+//  НАСТРОЙКИ — поменяй пароль!
+// ══════════════════════════════════════════
+const ADMIN_PASS = 'liman2025';   // ← ПОМЕНЯЙ ПАРОЛЬ
+
+// ══════════════════════════════════════════
+//  ХРАНИЛИЩЕ
+// ══════════════════════════════════════════
+function getProducts() {
+  const saved = localStorage.getItem('liman_products');
+  if (saved) return JSON.parse(saved);
+  // Первый запуск — берём из data.js и сохраняем
+  const initial = products.map(p => ({ ...p, stock: p.stock ?? 5 }));
+  saveProducts(initial);
+  return initial;
+}
+function saveProducts(list) {
+  localStorage.setItem('liman_products', JSON.stringify(list));
+}
+function nextId(list) {
+  return list.length ? Math.max(...list.map(p => p.id)) + 1 : 1;
+}
+
+// ══════════════════════════════════════════
+//  ЛОГИН
+// ══════════════════════════════════════════
+function doLogin() {
+  const val = document.getElementById('passInput').value;
+  if (val === ADMIN_PASS) {
+    sessionStorage.setItem('liman_admin', '1');
+    document.getElementById('loginScreen').style.display = 'none';
+    document.getElementById('adminScreen').style.display = 'block';
+    renderAdmin();
+  } else {
+    document.getElementById('loginError').style.display = 'block';
+    document.getElementById('passInput').value = '';
+    document.getElementById('passInput').focus();
+  }
+}
+function doLogout() {
+  sessionStorage.removeItem('liman_admin');
+  location.reload();
+}
+
+// Автовход если уже авторизован в этой сессии
+window.addEventListener('DOMContentLoaded', () => {
+  if (sessionStorage.getItem('liman_admin') === '1') {
+    document.getElementById('loginScreen').style.display = 'none';
+    document.getElementById('adminScreen').style.display = 'block';
+    renderAdmin();
+  }
+  document.getElementById('passInput').focus();
+});
+
+// ══════════════════════════════════════════
+//  РЕНДЕР ПАНЕЛИ
+// ══════════════════════════════════════════
+function renderAdmin() {
+  renderStats();
+  renderTable();
+}
+
+function renderStats() {
+  const list = getProducts();
+  const totalValue = list.reduce((s, p) => s + p.price * (p.stock ?? 0), 0);
+  const inStock    = list.filter(p => (p.stock ?? 0) > 0).length;
+  const outStock   = list.filter(p => (p.stock ?? 0) === 0).length;
+
+  document.getElementById('statsRow').innerHTML = `
+    <div class="stat-card">
+      <div class="stat-card-num">${list.length}</div>
+      <div class="stat-card-label">Всего товаров</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-card-num" style="color:var(--success)">${inStock}</div>
+      <div class="stat-card-label">В наличии</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-card-num" style="color:var(--danger)">${outStock}</div>
+      <div class="stat-card-label">Нет в наличии</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-card-num">${(totalValue/1000000).toFixed(1)}M</div>
+      <div class="stat-card-label">Сумма склада ₸</div>
+    </div>
+  `;
+}
+
+function renderTable() {
+  const list = getProducts();
+  const tbody = document.getElementById('productsTableBody');
+
+  if (!list.length) {
+    tbody.innerHTML = `
+      <tr><td colspan="6">
+        <div class="empty-state">
+          <div class="empty-state-icon">📦</div>
+          <p>Нет товаров. Добавьте первый ноутбук ниже.</p>
+        </div>
+      </td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = list.map(p => {
+    const stock = p.stock ?? 0;
+    const badgeHtml = p.badge
+      ? `<span class="badge">${p.badge}</span>`
+      : `<span style="color:var(--dim);font-size:12px">—</span>`;
+    return `
+    <tr>
+      <td class="prod-img-cell">
+        <img src="${p.image}" alt="${p.name}" onerror="this.src='https://via.placeholder.com/56x42?text=NB'">
+      </td>
+      <td><div class="prod-name">${p.name}</div><div style="font-size:11.5px;color:var(--dim);margin-top:2px">ID: ${p.id}</div></td>
+      <td class="prod-badge-cell">${badgeHtml}</td>
+      <td class="prod-price">${p.price.toLocaleString('ru-KZ')}</td>
+      <td>
+        <div class="stock-field">
+          <input class="stock-input" type="number" min="0" value="${stock}"
+            onchange="updateStock(${p.id}, this.value)"
+            title="Изменить остаток">
+          <span class="stock-badge ${stock > 0 ? 'in' : 'out'}">
+            ${stock > 0 ? 'Есть' : 'Нет'}
+          </span>
+        </div>
+      </td>
+      <td>
+        <div class="action-btns">
+          <button class="btn-edit" onclick="startEdit(${p.id})">✏️ Изменить</button>
+          <button class="btn-del"  onclick="deleteProduct(${p.id})">🗑</button>
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+// ══════════════════════════════════════════
+//  ОСТАТОК
+// ══════════════════════════════════════════
+function updateStock(id, val) {
+  const list = getProducts();
+  const idx  = list.findIndex(p => p.id === id);
+  if (idx >= 0) {
+    list[idx].stock = Math.max(0, parseInt(val) || 0);
+    saveProducts(list);
+    renderStats();
+    renderTable();
+    showToast('Остаток обновлён', 'success');
+  }
+}
+
+// ══════════════════════════════════════════
+//  ДОБАВИТЬ / РЕДАКТИРОВАТЬ
+// ══════════════════════════════════════════
+let editingId = null;
+
+function getFormData() {
+  return {
+    name:        document.getElementById('fName').value.trim(),
+    badge:       document.getElementById('fBadge').value.trim(),
+    price:       parseInt(document.getElementById('fPrice').value) || 0,
+    stock:       parseInt(document.getElementById('fStock').value) || 0,
+    image:       document.getElementById('fImage').value.trim() || 'https://via.placeholder.com/300x200?text=Ноутбук',
+    description: document.getElementById('fDesc').value.trim(),
+    brand:       'Liman',
+    specs: {
+      processor: document.getElementById('fCpu').value.trim(),
+      ram:       document.getElementById('fRam').value.trim(),
+      storage:   document.getElementById('fStorage').value.trim(),
+      display:   document.getElementById('fDisplay').value.trim(),
+      gpu:       document.getElementById('fGpu').value.trim(),
+      battery:   document.getElementById('fBattery').value.trim(),
+      weight:    document.getElementById('fWeight').value.trim(),
+      os:        document.getElementById('fOs').value.trim(),
+    }
+  };
+}
+
+function fillForm(p) {
+  document.getElementById('fName').value    = p.name || '';
+  document.getElementById('fBadge').value   = p.badge || '';
+  document.getElementById('fPrice').value   = p.price || '';
+  document.getElementById('fStock').value   = p.stock ?? '';
+  document.getElementById('fImage').value   = p.image || '';
+  document.getElementById('fDesc').value    = p.description || '';
+  const s = p.specs || {};
+  document.getElementById('fCpu').value     = s.processor || '';
+  document.getElementById('fRam').value     = s.ram || '';
+  document.getElementById('fStorage').value = s.storage || '';
+  document.getElementById('fDisplay').value = s.display || '';
+  document.getElementById('fGpu').value     = s.gpu || '';
+  document.getElementById('fBattery').value = s.battery || '';
+  document.getElementById('fWeight').value  = s.weight || '';
+  document.getElementById('fOs').value      = s.os || '';
+}
+
+function clearForm() {
+  ['fName','fBadge','fPrice','fStock','fImage','fDesc','fCpu','fRam','fStorage','fDisplay','fGpu','fBattery','fWeight','fOs']
+    .forEach(id => document.getElementById(id).value = '');
+}
+
+function startEdit(id) {
+  const list = getProducts();
+  const p    = list.find(x => x.id === id);
+  if (!p) return;
+  editingId = id;
+  fillForm(p);
+  document.getElementById('formTitle').textContent = 'Редактировать товар';
+  document.getElementById('editBadge').style.display = 'inline-block';
+  document.getElementById('cancelBtn').style.display = 'inline-flex';
+  document.getElementById('productForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function cancelEdit() {
+  editingId = null;
+  clearForm();
+  document.getElementById('formTitle').textContent = 'Добавить новый товар';
+  document.getElementById('editBadge').style.display = 'none';
+  document.getElementById('cancelBtn').style.display = 'none';
+}
+
+function saveProduct() {
+  const data = getFormData();
+  if (!data.name) { showToast('Введите название товара', 'danger'); return; }
+  if (!data.price) { showToast('Введите цену', 'danger'); return; }
+
+  const list = getProducts();
+
+  if (editingId !== null) {
+    const idx = list.findIndex(p => p.id === editingId);
+    if (idx >= 0) {
+      list[idx] = { ...list[idx], ...data };
+      showToast('✓ Товар обновлён', 'success');
+    }
+    editingId = null;
+    document.getElementById('editBadge').style.display = 'none';
+    document.getElementById('cancelBtn').style.display = 'none';
+    document.getElementById('formTitle').textContent = 'Добавить новый товар';
+  } else {
+    data.id = nextId(list);
+    list.push(data);
+    showToast('✓ Товар добавлен', 'success');
+  }
+
+  saveProducts(list);
+  clearForm();
+  renderAdmin();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ══════════════════════════════════════════
+//  УДАЛИТЬ
+// ══════════════════════════════════════════
+function deleteProduct(id) {
+  const list = getProducts();
+  const p    = list.find(x => x.id === id);
+  if (!p) return;
+  if (!confirm(`Удалить "${p.name}"? Это нельзя отменить.`)) return;
+  saveProducts(list.filter(x => x.id !== id));
+  renderAdmin();
+  showToast('Товар удалён', 'danger');
+}
+
+// ══════════════════════════════════════════
+//  TOAST
+// ══════════════════════════════════════════
+let toastTimer;
+function showToast(msg, type = '') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'show ' + type;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.className = ''; }, 2800);
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Поддержка — Liman</title>
+<meta name="description" content="Драйверы, ПО и техническая поддержка для ноутбуков Liman.">
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="header">
+  <div class="container header-inner">
+    <a href="index.html" class="logo-wrap">
+      <div class="logo-img-slot"><img src="логотип лиман.jpg" alt="Liman logo" onerror="this.style.display='none'"></div>
+      <span class="logo">LIMAN</span>
+    </a>
+    <nav class="nav">
+      <a href="index.html" class="nav-link">Главная</a>
+      <a href="catalog.html" class="nav-link">Каталог</a>
+      <a href="about.html" class="nav-link">О компании</a>
+      <a href="contacts.html" class="nav-link">Контакты</a>
+      <a href="support.html" class="nav-link">Поддержка</a>
+
+      <a href="https://kaspi.kz/shop/search/?q=%3AallMerchants%3A15028081" target="_blank" class="kaspi-nav-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg>
+        Kaspi Магазин
+      </a>
+    </nav>
+    <div class="header-right">
+      <a href="cart.html" class="cart-btn">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </a>
+      <button class="burger-btn" onclick="toggleMobileMenu()" aria-label="Меню">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="container">
+    <h1>Поддержка</h1>
+    <p>Драйверы, программы и ответы на частые вопросы</p>
+  </div>
+</section>
+
+<div class="support-page container">
+
+  <!-- ── Быстрая помощь ── -->
+  <div class="support-quick">
+    <a href="https://wa.me/77770000000" target="_blank" class="support-quick-card">
+      <div class="support-quick-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+      </div>
+      <div>
+        <div class="support-quick-title">WhatsApp поддержка</div>
+        <div class="support-quick-sub">Ответим в течение 15 минут</div>
+      </div>
+      <div class="support-quick-arrow">→</div>
+    </a>
+    <a href="tel:+77770000000" class="support-quick-card">
+      <div class="support-quick-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      </div>
+      <div>
+        <div class="support-quick-title">Позвонить</div>
+        <div class="support-quick-sub">+7 (777) 000-00-00 · Пн–Вс 9–21</div>
+      </div>
+      <div class="support-quick-arrow">→</div>
+    </a>
+    <a href="contacts.html" class="support-quick-card">
+      <div class="support-quick-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      </div>
+      <div>
+        <div class="support-quick-title">Приехать в офис</div>
+        <div class="support-quick-sub">Астана, Балкантау, 92</div>
+      </div>
+      <div class="support-quick-arrow">→</div>
+    </a>
+  </div>
+
+  <!-- ── Драйверы по моделям ── -->
+  <section class="support-section">
+    <p class="section-sub">Скачать</p>
+    <h2 class="section-title">Драйверы по моделям</h2>
+    <p class="support-section-desc">Выберите свою модель ноутбука и скачайте необходимые драйверы. Если не нашли — напишите нам, поможем.</p>
+
+    <div class="drivers-list">
+
+      <!-- Liman N95 -->
+      <div class="driver-model-card">
+        <div class="driver-model-head">
+          <div class="driver-model-img">
+            <img src="Laptop1.5.jpg" alt="Liman N95" onerror="this.src='https://via.placeholder.com/60x45?text=NB'">
+          </div>
+          <div>
+            <div class="driver-model-name">Liman N95</div>
+            <div class="driver-model-spec">Intel N95 · 16 ГБ · 512 SSD · Win 11 Pro</div>
+          </div>
+          <button class="driver-toggle-btn" onclick="toggleDrivers('n95')">
+            <span>Показать драйверы</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+        </div>
+        <div class="driver-files" id="drivers-n95">
+          <div class="driver-file">
+            <div class="driver-file-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V9z"/><polyline points="13 2 13 9 20 9"/></svg>
+            </div>
+            <div class="driver-file-info">
+              <div class="driver-file-name">Драйвер чипсета Intel</div>
+              <div class="driver-file-meta">Windows 11 · ~45 МБ</div>
+            </div>
+            <!-- ЗАМЕНИ # на реальную ссылку когда будет файл -->
+            <a href="#" class="driver-download-btn coming-soon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Скоро
+            </a>
+          </div>
+          <div class="driver-file">
+            <div class="driver-file-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <div class="driver-file-info">
+              <div class="driver-file-name">Драйвер дисплея Intel UHD</div>
+              <div class="driver-file-meta">Windows 11 · ~120 МБ</div>
+            </div>
+            <a href="#" class="driver-download-btn coming-soon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Скоро
+            </a>
+          </div>
+          <div class="driver-file">
+            <div class="driver-file-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8.56 2.9A7 7 0 0119 9v4l3 3-3 3v1a2 2 0 01-2 2H7a2 2 0 01-2-2v-1l-3-3 3-3V9a7 7 0 011.56-6.1z"/></svg>
+            </div>
+            <div class="driver-file-info">
+              <div class="driver-file-name">Драйвер Wi-Fi / Bluetooth</div>
+              <div class="driver-file-meta">Windows 11 · ~30 МБ</div>
+            </div>
+            <a href="#" class="driver-download-btn coming-soon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Скоро
+            </a>
+          </div>
+          <div class="driver-file">
+            <div class="driver-file-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+            </div>
+            <div class="driver-file-info">
+              <div class="driver-file-name">Драйвер аудио Realtek</div>
+              <div class="driver-file-meta">Windows 11 · ~55 МБ</div>
+            </div>
+            <a href="#" class="driver-download-btn coming-soon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Скоро
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Liman Officebook 15 -->
+      <div class="driver-model-card">
+        <div class="driver-model-head">
+          <div class="driver-model-img">
+            <img src="https://resources.cdn-kaspi.kz/img/m/p/p9a/p06/14213634.jpg?format=gallery-medium" alt="Officebook 15" onerror="this.src='https://via.placeholder.com/60x45?text=NB'">
+          </div>
+          <div>
+            <div class="driver-model-name">Liman Officebook 15</div>
+            <div class="driver-model-spec">Intel N95 · 16 ГБ · 512 SSD · Win 11 Pro</div>
+          </div>
+          <button class="driver-toggle-btn" onclick="toggleDrivers('officebook')">
+            <span>Показать драйверы</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+        </div>
+        <div class="driver-files" id="drivers-officebook">
+          <div class="driver-file">
+            <div class="driver-file-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V9z"/><polyline points="13 2 13 9 20 9"/></svg></div>
+            <div class="driver-file-info"><div class="driver-file-name">Полный пакет драйверов</div><div class="driver-file-meta">Windows 11 · ~350 МБ</div></div>
+            <a href="#" class="driver-download-btn coming-soon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Скоро</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Liman Yoga 7 14 -->
+      <div class="driver-model-card">
+        <div class="driver-model-head">
+          <div class="driver-model-img">
+            <img src="https://resources.cdn-kaspi.kz/img/m/p/p23/p71/82685480.jpeg?format=gallery-medium" alt="Yoga 7 14" onerror="this.src='https://via.placeholder.com/60x45?text=NB'">
+          </div>
+          <div>
+            <div class="driver-model-name">Liman Yoga 7 14</div>
+            <div class="driver-model-spec">Intel N100 · 16 ГБ · 512 SSD · Win 11 Pro</div>
+          </div>
+          <button class="driver-toggle-btn" onclick="toggleDrivers('yoga')">
+            <span>Показать драйверы</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+        </div>
+        <div class="driver-files" id="drivers-yoga">
+          <div class="driver-file">
+            <div class="driver-file-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V9z"/><polyline points="13 2 13 9 20 9"/></svg></div>
+            <div class="driver-file-info"><div class="driver-file-name">Полный пакет драйверов</div><div class="driver-file-meta">Windows 11 · ~380 МБ</div></div>
+            <a href="#" class="driver-download-btn coming-soon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Скоро</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Liman GAMING ONE 16 -->
+      <div class="driver-model-card">
+        <div class="driver-model-head">
+          <div class="driver-model-img">
+            <img src="https://resources.cdn-kaspi.kz/img/m/p/p45/p24/68961689.jpeg?format=gallery-medium" alt="Gaming One 16" onerror="this.src='https://via.placeholder.com/60x45?text=NB'">
+          </div>
+          <div>
+            <div class="driver-model-name">Liman GAMING ONE 16</div>
+            <div class="driver-model-spec">i5-12450H · RTX 3060 · 16 ГБ · 512 SSD</div>
+          </div>
+          <button class="driver-toggle-btn" onclick="toggleDrivers('gaming')">
+            <span>Показать драйверы</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+        </div>
+        <div class="driver-files" id="drivers-gaming">
+          <div class="driver-file">
+            <div class="driver-file-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V9z"/><polyline points="13 2 13 9 20 9"/></svg></div>
+            <div class="driver-file-info"><div class="driver-file-name">Драйвер NVIDIA RTX 3060</div><div class="driver-file-meta">Windows 11 · ~680 МБ</div></div>
+            <a href="#" class="driver-download-btn coming-soon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Скоро</a>
+          </div>
+          <div class="driver-file">
+            <div class="driver-file-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V9z"/><polyline points="13 2 13 9 20 9"/></svg></div>
+            <div class="driver-file-info"><div class="driver-file-name">Драйвер Intel + Wi-Fi + Аудио</div><div class="driver-file-meta">Windows 11 · ~220 МБ</div></div>
+            <a href="#" class="driver-download-btn coming-soon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Скоро</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── Полезное ПО ── -->
+  <section class="support-section">
+    <p class="section-sub">Программы</p>
+    <h2 class="section-title">Рекомендуемое ПО</h2>
+    <div class="software-grid">
+      <div class="software-card">
+        <div class="software-icon" style="background:#E8F4FF">🌐</div>
+        <div class="software-info">
+          <div class="software-name">Google Chrome</div>
+          <div class="software-desc">Быстрый и надёжный браузер</div>
+        </div>
+        <a href="https://www.google.com/chrome/" target="_blank" class="driver-download-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          Скачать
+        </a>
+      </div>
+      <div class="software-card">
+        <div class="software-icon" style="background:#FFF3E0">📦</div>
+        <div class="software-info">
+          <div class="software-name">WinRAR</div>
+          <div class="software-desc">Архиватор для распаковки файлов</div>
+        </div>
+        <a href="https://www.win-rar.com/download.html" target="_blank" class="driver-download-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          Скачать
+        </a>
+      </div>
+      <div class="software-card">
+        <div class="software-icon" style="background:#E8FFE8">🛡️</div>
+        <div class="software-info">
+          <div class="software-name">Kaspersky Free</div>
+          <div class="software-desc">Бесплатный антивирус</div>
+        </div>
+        <a href="https://www.kaspersky.ru/free-antivirus" target="_blank" class="driver-download-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          Скачать
+        </a>
+      </div>
+      <div class="software-card">
+        <div class="software-icon" style="background:#F3E8FF">📝</div>
+        <div class="software-info">
+          <div class="software-name">LibreOffice</div>
+          <div class="software-desc">Офисный пакет — бесплатно</div>
+        </div>
+        <a href="https://www.libreoffice.org/download/" target="_blank" class="driver-download-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          Скачать
+        </a>
+      </div>
+      <div class="software-card">
+        <div class="software-icon" style="background:#FFE8E8">🔧</div>
+        <div class="software-info">
+          <div class="software-name">CPU-Z</div>
+          <div class="software-desc">Информация о железе ноутбука</div>
+        </div>
+        <a href="https://www.cpuid.com/softwares/cpu-z.html" target="_blank" class="driver-download-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          Скачать
+        </a>
+      </div>
+      <div class="software-card">
+        <div class="software-icon" style="background:#E8FFF3">💾</div>
+        <div class="software-info">
+          <div class="software-name">CrystalDiskInfo</div>
+          <div class="software-desc">Здоровье SSD/HDD диска</div>
+        </div>
+        <a href="https://crystalmark.info/en/software/crystaldiskinfo/" target="_blank" class="driver-download-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          Скачать
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FAQ ── -->
+  <section class="support-section">
+    <p class="section-sub">Вопросы и ответы</p>
+    <h2 class="section-title">Частые вопросы</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span>Как переустановить Windows?</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-a">Для переустановки Windows создайте загрузочную флешку через официальный Media Creation Tool с сайта Microsoft. Если нужна помощь — приезжайте в офис, поможем бесплатно в течение гарантийного срока.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span>Ноутбук не видит Wi-Fi — что делать?</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-a">Скачайте драйвер Wi-Fi для вашей модели выше. Если не помогло — проверьте что Wi-Fi не выключен клавишей Fn+F2 (или аналогичной), и что служба WLAN AutoConfig запущена в Windows.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span>Ноутбук сильно греется — это нормально?</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-a">Небольшой нагрев при нагрузке — норма. Если ноутбук горячий даже в покое — проверьте фоновые процессы в диспетчере задач. Если проблема не решается — обратитесь к нам, возможно нужна чистка от пыли.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span>Как продлить время работы от батареи?</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-a">Переключите план питания на "Экономия энергии", уменьшите яркость экрана, отключите Bluetooth если не используете, закройте лишние вкладки браузера. Также убедитесь что все драйверы актуальны — это влияет на энергопотребление.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span>Что входит в гарантийное обслуживание?</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-a">Гарантия покрывает заводские дефекты и неисправности, возникшие при нормальном использовании. Не покрывает: механические повреждения, попадание жидкости, самостоятельный ремонт. Срок гарантии — 1 год с даты покупки.</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div><div class="logo">LIMAN</div><p>Ноутбуки в Астане с доставкой по Казахстану</p></div>
+    <div>
+      <h4>Навигация</h4>
+      <a href="index.html">Главная</a>
+      <a href="catalog.html">Каталог</a>
+      <a href="about.html">О компании</a>
+      <a href="contacts.html">Контакты</a>
+      <a href="support.html">Поддержка</a>  
+    </div>
+    <div><h4>Контакты</h4><p>Астана, Балкантау, 92</p><p>+7 (777) 000-00-00</p></div>
+    <div><h4>Мы в Kaspi</h4><a href="https://kaspi.kz/shop/search/?q=%3AallMerchants%3A15028081" target="_blank" class="btn btn-outline btn-sm">Kaspi Магазин</a></div>
+  </div>
+  <div class="footer-bottom"><p>© 2025 Liman. Все права защищены.</p></div>
+</footer>
+
+<div id="chatWidget">
+  <div id="chatBox" class="chat-box hidden">
+    <div class="chat-header"><span>💬 Поддержка Liman</span><button onclick="toggleChat()">✕</button></div>
+    <div class="chat-messages" id="chatMessages"><div class="chat-msg bot">Привет! Чем могу помочь? Выберите вопрос:</div></div>
+    <div class="chat-options" id="chatOptions"></div>
+  </div>
+  <button class="chat-toggle" onclick="toggleChat()">
+    <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+  </button>
+</div>
+
+<script src="data.js"></script>
+<script src="main.js"></script>
+<script>
+// Аккордеон драйверов
+function toggleDrivers(id) {
+  const el  = document.getElementById('drivers-' + id);
+  const btn = el.previousElementSibling.querySelector('.driver-toggle-btn span');
+  const isOpen = el.classList.contains('open');
+  el.classList.toggle('open', !isOpen);
+  btn.textContent = isOpen ? 'Показать драйверы' : 'Скрыть драйверы';
+}
+
+// Аккордеон FAQ
+function toggleFaq(btn) {
+  const item   = btn.parentElement;
+  const answer = item.querySelector('.faq-a');
+  const isOpen = item.classList.contains('open');
+  // Закрыть все
+  document.querySelectorAll('.faq-item.open').forEach(i => {
+    i.classList.remove('open');
+    i.querySelector('.faq-a').style.maxHeight = null;
+  });
+  // Открыть текущий
+  if (!isOpen) {
+    item.classList.add('open');
+    answer.style.maxHeight = answer.scrollHeight + 'px';
+  }
+}
+</script>
+</body>
+</html>

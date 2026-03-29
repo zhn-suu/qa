@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>О компании — Liman</title>
+<meta name="description" content="История магазина Liman — официального продавца ноутбуков в Астане с 2020 года.">
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="header">
+  <div class="container header-inner">
+    <a href="index.html" class="logo-wrap">
+      <div class="logo-img-slot"><img src="логотип лиман.jpg" alt="Liman logo" onerror="this.style.display='none'"></div>
+      <span class="logo">LIMAN</span>
+    </a>
+    <nav class="nav">
+      <a href="index.html" class="nav-link">Главная</a>
+      <a href="catalog.html" class="nav-link">Каталог</a>
+      <a href="about.html" class="nav-link active">О компании</a>
+      <a href="contacts.html" class="nav-link">Контакты</a>
+            <a href="support.html" class="nav-link">Поддержка</a>
+
+      <a href="https://kaspi.kz/shop/search/?q=%3AallMerchants%3A15028081" target="_blank" class="kaspi-nav-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg>
+        Kaspi Магазин
+      </a>
+    </nav>
+    <div class="header-right">
+      <a href="cart.html" class="cart-btn">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </a>
+      <button class="burger-btn" onclick="toggleMobileMenu()" aria-label="Меню">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="page-hero">
+  <div class="container">
+    <h1>О компании</h1>
+    <p>Liman — ваш надёжный партнёр в мире технологий с 2020 года</p>
+  </div>
+</section>
+
+<div class="about-page container">
+
+  <!-- ── Вступление ── -->
+  <section class="about-intro">
+    <div class="about-intro-text">
+      <p class="section-sub">Наша история</p>
+      <h2 class="section-title">Начинали с мечты,<br>выросли в бренд</h2>
+      <p>Liman появился в 2020 году в Астане — тогда это был небольшой стол в торговом центре и большое желание помочь людям найти правильный ноутбук. Сегодня мы официальный магазин с собственным сайтом, доставкой по всему Казахстану и сотнями довольных клиентов.</p>
+      <p>Мы верим: каждый заслуживает технику, которая работает на него, а не против него. Поэтому мы не просто продаём — мы подбираем, советуем и поддерживаем после покупки.</p>
+    </div>
+    <div class="about-intro-stats">
+      <div class="about-stat">
+        <div class="about-stat-num">3+</div>
+        <div class="about-stat-label">года на рынке</div>
+      </div>
+      <div class="about-stat">
+        <div class="about-stat-num">500+</div>
+        <div class="about-stat-label">довольных клиентов</div>
+      </div>
+      <div class="about-stat">
+        <div class="about-stat-num">16</div>
+        <div class="about-stat-label">городов доставки</div>
+      </div>
+      <div class="about-stat">
+        <div class="about-stat-num">7/7</div>
+        <div class="about-stat-label">дней на связи</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 4 фотографии ── -->
+  <section class="about-gallery">
+    <div class="gallery-grid">
+     <div class="gallery-item gallery-main">
+        <img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=800&q=80" alt="Магазин Liman">
+        <div class="gallery-caption">Наш магазин в центре Астаны</div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://img01.kupiprodai.ru/102017/1508468209449.jpg" alt="Команда Liman">
+        <div class="gallery-caption">Команда всегда готова помочь</div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?w=500&q=80" alt="Ноутбуки Liman">
+        <div class="gallery-caption">Широкий выбор техники</div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://avatars.mds.yandex.net/get-altay/6119709/2a0000018003d8e38407e8dfb32f4274f1da/XXL_height" alt="Доставка Liman">
+        <div class="gallery-caption">Быстрая доставка по Казахстану</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Таймлайн истории ── -->
+  <section class="about-timeline">
+    <p class="section-sub">Путь Liman</p>
+    <h2 class="section-title">Как мы росли</h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-year">2020</div>
+        <div class="timeline-card">
+          <h3>Начало</h3>
+          <p>Открыли первый офис в Балкантау 9. Первый месяц — 12 продаж. Команда: 2 человека.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2021</div>
+        <div class="timeline-card">
+          <h3>Собственный бренд</h3>
+          <p>Запустили линейку ноутбуков под брендом Liman. Стали официальным продавцом на Kaspi.kz.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2022</div>
+        <div class="timeline-card">
+          <h3>Доставка по Казахстану</h3>
+          <p>Подключили доставку через Казпочту и СДЭК. Первые заказы в Алматы, Шымкент, Актобе.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2023</div>
+        <div class="timeline-card">
+          <h3>Офис и сервис</h3>
+          <p>Открыли офис на пр. Республики. Запустили сервисный центр для гарантийного обслуживания.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2024</div>
+        <div class="timeline-card">
+          <h3>Онлайн магазин</h3>
+          <p>Запустили собственный сайт с каталогом, корзиной и рассрочкой Kaspi 0-0-12 прямо онлайн.</p>
+        </div>
+      </div>
+      <div class="timeline-item timeline-item-future">
+        <div class="timeline-year">2025+</div>
+        <div class="timeline-card">
+          <h3>Расширение</h3>
+          <p>Планируем открыть второй офис и продолжать дальше двигаться.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Ценности ── -->
+  <section class="about-values">
+    <p class="section-sub">Почему выбирают нас</p>
+    <h2 class="section-title">Наши ценности</h2>
+    <div class="values-grid">
+      <div class="value-card">
+        <div class="value-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3>Честность</h3>
+        <p>Говорим правду о товаре — и плюсы, и минусы. Не продаём то, что не подходит клиенту.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+        </div>
+        <h3>Забота о клиенте</h3>
+        <p>После продажи мы не пропадаем. Помогаем с настройкой, драйверами и любыми вопросами.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+        </div>
+        <h3>Доступность</h3>
+        <p>Рассрочка Kaspi 0-0-12 делает хорошую технику доступной для всех — студентов, семей, бизнеса.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <h3>Команда</h3>
+        <p>Небольшая, но сильная команда. Каждый сотрудник знает технику и искренне хочет помочь.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA ── -->
+  <section class="about-cta">
+    <div class="about-cta-inner">
+      <h2>Готовы найти свой ноутбук?</h2>
+      <p>Посмотрите каталог или свяжитесь с нами — поможем с выбором бесплатно.</p>
+      <div class="about-cta-btns">
+        <a href="catalog.html" class="btn btn-primary">Смотреть каталог</a>
+        <a href="contacts.html" class="btn btn-outline">Связаться с нами</a>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div><div class="logo">LIMAN</div><p>Ноутбуки в Астане с доставкой по Казахстану</p></div>
+    <div>
+      <h4>Навигация</h4>
+      <a href="index.html">Главная</a>
+      <a href="catalog.html">Каталог</a>
+      <a href="about.html">О компании</a>
+      <a href="contacts.html">Контакты</a>
+      <a href="support.html" class="nav-link">Поддержка</a>
+    </div>
+    <div><h4>Контакты</h4><p>Астана, Балкантау, 92</p><p>+7 (777) 000-00-00</p><p>✉️ info@liman.kz</p></div>
+    <div><h4>Мы в Kaspi</h4><a href="https://kaspi.kz/shop/search/?q=%3AallMerchants%3A15028081" target="_blank" class="btn btn-outline btn-sm">Kaspi Магазин</a></div>
+  </div>
+  <div class="footer-bottom"><p>© 2025 Liman. Все права защищены.</p></div>
+</footer>
+
+<div id="chatWidget">
+  <div id="chatBox" class="chat-box hidden">
+    <div class="chat-header"><span>💬 Поддержка Liman</span><button onclick="toggleChat()">✕</button></div>
+    <div class="chat-messages" id="chatMessages"><div class="chat-msg bot">Привет! Чем могу помочь? Выберите вопрос:</div></div>
+    <div class="chat-options" id="chatOptions"></div>
+  </div>
+  <button class="chat-toggle" onclick="toggleChat()">
+    <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+  </button>
+</div>
+
+<script src="data.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
